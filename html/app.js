@@ -206,7 +206,13 @@
     const host = $("#net");
     host.innerHTML = "";
     const width = host.clientWidth;
-    const height = Math.max(460, Math.min(700, Math.round(width * 0.56)));
+    // altura limitada à primeira tela: o mapa inteiro e o índice abaixo dele ficam
+    // visíveis ao abrir a página (a ficha de detalhe, quando aberta, não conta)
+    const detail = $("#detail");
+    const detailShift = detail.hidden ? 0 : detail.getBoundingClientRect().height + 20;
+    const top = host.getBoundingClientRect().top + window.scrollY - detailShift;
+    const fit = window.innerHeight - top - 72;
+    const height = Math.max(460, Math.min(700, Math.round(width * 0.56), Math.round(fit)));
     const margin = 26;
     // escala única nos dois eixos: a projeção é centralizada, não esticada até o retângulo
     const spanY = d3.max(subjects, (subject) => subject.y);
