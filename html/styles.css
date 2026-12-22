@@ -132,6 +132,8 @@ h1 em {
 }
 .authors {
   display: flex;
+  flex-direction: column;
+  gap: 6px;
   flex: none;
   align-self: flex-end;
   margin: 0;
