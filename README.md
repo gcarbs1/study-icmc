@@ -1,28 +1,29 @@
-# Estudo de Disciplinas Semelhantes do ICMC-USP
+# Similar Courses at ICMC-USP
 
-## Resumo
+Which undergraduate courses of ICMC-USP cover similar content? The project collects syllabi, curricula, and requisites from JúpiterWeb, the academic system of the University of São Paulo, merges equivalent courses, and compares their texts.
 
-Coleta no JúpiterWeb as ementas, os programas e os requisitos das disciplinas do catálogo do ICMC e das grades de 12 cursos de graduação ligados ao instituto, consolida as disciplinas equivalentes e compara seus textos. Os resultados estão disponíveis em [`index.html`](https://gcarbs1.github.io/study-icmc/):
+[![Map of the courses grouped by the topics of their syllabi](viz/app.png)](https://gcarbs1.github.io/study-icmc/)
 
-- **Disciplinas.** 636 registros coletados resultam em 528 disciplinas únicas, depois de unir códigos com o mesmo nome ou o mesmo texto.
-- **Tópicos.** Embeddings `gemini-embedding-001` (768 dimensões) e BERTopic (UMAP + HDBSCAN) agrupam as disciplinas em 26 tópicos, mostrados em um mapa de vizinhanças e em nuvens de palavras.
-- **Semelhança.** O cosseno entre embeddings ordena as disciplinas mais parecidas com uma disciplina de referência, com um limiar ajustável.
-- **Cursos.** A grade de cada curso aparece com seus requisitos, e um treemap mostra a carga horária por tópico.
+**[Open the app](https://gcarbs1.github.io/study-icmc/)** (in Portuguese).
 
-Projeto da disciplina SCC5836 Visualização Computacional (ICMC-USP, 2026/2). O relatório final está em `report/relatorio.pdf`.
+- **Courses.** 636 collected records become 528 unique courses after merging codes with the same name or the same text.
+- **Topics.** `gemini-embedding-001` embeddings and BERTopic (UMAP + HDBSCAN) group the courses into 26 topics, shown as a neighbour map and word clouds.
+- **Similarity.** The cosine between embeddings ranks the courses closest to a course of interest.
+- **Programs.** The curricula of 12 programs are shown with their requisites and the workload by topic.
 
-## Estrutura
+Course project of SCC5836 Visualização Computacional (ICMC-USP, 2026/2) by Gabriel Carbinatto, Enzo Castelo Branco Biondi, and Matheus Rodrigues Ferreira.
 
-- `notebooks/00-data_collection.ipynb`: coleta o catálogo, as grades, as páginas das disciplinas e os requisitos.
-- `notebooks/01-data_processing.ipynb`: normaliza os textos, detecta equivalências e exporta uma linha por disciplina única.
-- `notebooks/02-methodology.ipynb`: calcula os embeddings, os tópicos, a semelhança e a carga por tópico, e gera os dados do site.
-- `data/raw/`: páginas originais do JúpiterWeb (`jupiter/`) e tabelas extraídas.
-- `data/processed/`: disciplinas únicas, tópicos, arestas de semelhança, requisitos, auditorias e o cache dos embeddings.
-- `index.html` e `html/`: site estático em D3.js, com estilos, fontes, bibliotecas e dados (`html/data/disciplinas.js`).
-- `report/`: relatório em LaTeX (classe USPSC), figuras e PDF.
-- `docs/enunciado.pdf`: enunciado do projeto.
+## Notebooks
 
-## Configuração
+| notebook | content |
+|---|---|
+| [`00-data_collection`](notebooks/00-data_collection.ipynb) | catalogue, curricula, course pages, and requisites |
+| [`01-data_processing`](notebooks/01-data_processing.ipynb) | text normalisation and merging of equivalent courses |
+| [`02-methodology`](notebooks/02-methodology.ipynb) | embeddings, topics, similarity, and the data of the app |
+
+`data/raw/` holds the collected pages and tables, `data/processed/` the results, and `index.html` with `html/` the static D3.js app.
+
+## Running
 
 ```bash
 python3.12 -m venv .venv
@@ -30,22 +31,10 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Execute os notebooks em ordem. O notebook 02 reutiliza `data/processed/embeddings.npz`; para gerar os embeddings de novo, copie `.env.example` para `.env`, preencha `GEMINI_API_KEY` e defina `REFRESH_EMBEDDINGS = True`. Para abrir o site localmente:
+Run the notebooks in order. The collected pages and the embeddings are cached, so no API key is needed. To compute the embeddings again, copy `.env.example` to `.env`, fill in `GEMINI_API_KEY`, and set `REFRESH_EMBEDDINGS = True`.
+
+To open the app locally:
 
 ```bash
 python3 -m http.server 8000
 ```
-
-## Saídas
-
-| arquivo | conteúdo |
-|---|---|
-| `data/processed/subjects.csv` | uma linha por disciplina única, com códigos, departamento, créditos e carga horária |
-| `data/processed/duplicates.csv` | pares de códigos unidos e a regra usada |
-| `data/processed/topics.csv`, `topic_dictionary.csv` | tópicos e suas palavras |
-| `data/processed/subject_topics.csv` | tópico, posição no mapa e vizinho mais próximo de cada disciplina |
-| `data/processed/similarity_edges.csv` | arestas da rede de semelhança |
-| `data/processed/subject_requisites.csv`, `course_requisites.csv` | requisitos entre disciplinas, por curso e consolidados |
-| `data/processed/course_topic_hours.csv` | carga horária de cada curso por tópico |
-| `html/data/disciplinas.js` | dados do site |
-| `report/relatorio.pdf` | relatório final |
