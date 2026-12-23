@@ -1,6 +1,6 @@
 # Similar Courses at ICMC-USP
 
-Which undergraduate courses of ICMC-USP cover similar content? The project collects syllabi, curricula, and requisites from JúpiterWeb, the academic system of the University of São Paulo, merges equivalent courses, and compares their texts.
+Which undergraduate courses of ICMC-USP cover similar content? The project collects syllabi, curricula, and requisites from JúpiterWeb, the academic system of the University of Sao Paulo, merges equivalent courses, and compares their texts.
 
 [![Map of the courses grouped by the topics of their syllabi](viz/app.png)](https://gcarbs1.github.io/study-icmc/)
 
